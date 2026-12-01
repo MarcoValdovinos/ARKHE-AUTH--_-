@@ -1,7 +1,10 @@
 name: Construir Binarios (Windows, Mac, Linux)
+permissions:
+  contents: write
 on:
   release:
     types: [published]
+  workflow_dispatch:
 jobs:
   build:
     name: Construir en ${{ matrix.os }}
