@@ -15,4 +15,5 @@ jobs:
       - uses: google/clusterfuzzlite/actions/run_fuzzers@v1
         with:
           mode: code-change
+          language: python
           report-unreproducible-crashes: false
