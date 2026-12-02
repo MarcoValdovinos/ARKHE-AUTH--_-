@@ -3,6 +3,6 @@ dilithium-py==1.5.1
 fastapi==0.115.6
 httpx==0.28.1
 mcp==1.30.0
-pytest==8.4.1
+pytest==9.1.1
 typer==0.27.3
 pyinstaller==6.22.3
