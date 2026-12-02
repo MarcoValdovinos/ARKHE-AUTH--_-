@@ -4,6 +4,9 @@ permissions:
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - 'arkhe-global/vault/**'
+      - 'arkhe-global/**'
   release:
     types: [published]
   workflow_dispatch:
