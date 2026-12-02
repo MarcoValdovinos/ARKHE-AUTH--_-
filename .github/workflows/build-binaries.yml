@@ -43,10 +43,10 @@ jobs:
           pyinstaller --onefile --collect-all dilithium_py --collect-all mcp --add-data "web;web" launcher.py
           move dist\launcher dist\${{ matrix.artifact_name }}
       - name: Attest provenance
-        uses: actions/attest-build-provenance@ATTEST_SHA
+        uses: actions/attest-build-provenance@pega_aqui_sha_attest
         with:
           subject-path: dist/${{ matrix.artifact_name }}
-      - uses: actions/upload-artifact@UPLOAD_SHA
+      - uses: actions/upload-artifact@pega_aqui_sha_upload
         with:
           name: ${{ matrix.artifact_name }}
           path: dist/${{ matrix.artifact_name }}
