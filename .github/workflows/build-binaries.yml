@@ -68,7 +68,7 @@ jobs:
           subject-path: dist/*
       - name: Subir a Releases
         if: github.event_name == 'release'
-        uses: softprops/action-gh-release@v1
+        uses: softprops/action-gh-release@v2
         with:
           files: |
             dist/${{ matrix.artifact_name }}
