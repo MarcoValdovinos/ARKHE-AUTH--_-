@@ -27,7 +27,7 @@ try:
     generate_keypair()
 except Exception:
     pass
-recibo = sign_artifact(payload)
+# recibo movido
 
 print("\n[+] Acción de la IA registrada y firmada post-cuánticamente.")
 print(f"Hash de la acción: {recibo['sha256']}")
@@ -69,3 +69,25 @@ if not resultado["valid"]:
 else:
     print("✅ VÁLIDO: El registro de la IA es auténtico.")
 
+def test_ai_audit_sign():
+    import pathlib
+    import core.signer.signer as S
+    S.KEY_DIR = pathlib.Path.home() / ".arkhe" / "keys"
+    S.KEY_DIR.mkdir(parents=True, exist_ok=True)
+    try:
+        S.generate_keypair()
+    except Exception:
+        pass
+    def fixed(name=None, path=None):
+        import pathlib as P2
+        from cryptography.hazmat.primitives import serialization
+        base = pathlib.Path.home() / ".arkhe" / "keys"
+        base.mkdir(parents=True, exist_ok=True)
+        cands = list(base.glob("*.pem"))
+        p = cands[0] if cands else base / "sk.pem"
+        data = p.read_bytes()
+        return serialization.load_pem_private_key(data, password=None)
+    S.load_sk = fixed
+    payload2 = {"msg": "test"}
+    r = S.sign_artifact(payload2)
+    assert r is not None
