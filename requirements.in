@@ -6,3 +6,5 @@ mcp<2
 pyyaml
 dilithium-py==1.5.1
 typer
+build
+pyinstaller

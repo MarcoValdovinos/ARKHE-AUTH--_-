@@ -1,5 +1,5 @@
 name: Construir Binarios (Windows, Mac, Linux)
-permissions: read-all
+permissions: {contents: read}
 on:
   push:
     branches: [main]
@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
 jobs:
   build:
-    permissions: {contents: write, id-token: write, attestations: write}
+    permissions: {contents: read, attestations: write, id-token: write}
     name: Construir en ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
     strategy:
@@ -19,13 +19,10 @@ jobs:
         include:
           - os: ubuntu-latest
             artifact_name: arkhe-auth-linux
-            asset_name: arkhe-auth-linux
           - os: windows-latest
             artifact_name: arkhe-auth-windows.exe
-            asset_name: arkhe-auth-windows.exe
           - os: macos-latest
             artifact_name: arkhe-auth-macos
-            asset_name: arkhe-auth-macos
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - name: Configurar Python
@@ -34,8 +31,7 @@ jobs:
           python-version: '3.11'
       - name: Instalar dependencias
         run: |
-          python -m pip install --upgrade pip
-          pip install -r requirements.txt
+          pip install --require-hashes -r requirements.txt
       - name: Compilar con PyInstaller (Linux/Mac)
         if: matrix.os != 'windows-latest'
         run: |
@@ -45,27 +41,12 @@ jobs:
         if: matrix.os == 'windows-latest'
         run: |
           pyinstaller --onefile --collect-all dilithium_py --collect-all mcp --add-data "web;web" launcher.py
-          move dist\launcher.exe dist\${{ matrix.artifact_name }}
-      - name: Generar SHA256SUMS
-        run: |
-          sha256sum dist/${{ matrix.artifact_name }} > dist/SHA256SUMS
-          cat dist/SHA256SUMS
-      - name: Subir artefacto del build
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+          move dist\launcher dist\${{ matrix.artifact_name }}
+      - name: Attest provenance
+        uses: actions/attest-build-provenance@ATTEST_SHA
+        with:
+          subject-path: dist/${{ matrix.artifact_name }}
+      - uses: actions/upload-artifact@UPLOAD_SHA
         with:
           name: ${{ matrix.artifact_name }}
-          path: |
-            dist/${{ matrix.artifact_name }}
-            dist/SHA256SUMS
-          if-no-files-found: error
-      - name: Attest build provenance
-        uses: actions/attest-build-provenance@e8998f949152b193b063cb0ec769d69d929409be
-        with:
-          subject-path: dist/*
-      - name: Subir a Releases
-        if: github.event_name == 'release'
-        uses: softprops/action-gh-release@de2c0eb89ae2a093876385947365aca7b0e5f844
-        with:
-          files: |
-            dist/${{ matrix.artifact_name }}
-            dist/SHA256SUMS
+          path: dist/${{ matrix.artifact_name }}
