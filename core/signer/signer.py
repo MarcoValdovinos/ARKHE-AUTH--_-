@@ -91,7 +91,7 @@ def load_pk(path=None):
         return serialization.load_pem_public_key(path.encode())
     if isinstance(path, str) and len(path.strip()) == 64:
         return Ed25519PublicKey.from_public_bytes(bytes.fromhex(path.strip()))
-    raise FileNotFoundError(str(path))
+    raise FileNotFoundError(f"key not found: {path}")
 def save_sk(private_key, path=None):
     from cryptography.hazmat.primitives import serialization
     p = _pl.Path(path) if path is not None else _pl.Path(KEY_DIR) / "private.pem"
@@ -130,7 +130,7 @@ def load_sk(path=None):
         return serialization.load_pem_private_key(path.encode(), password=None)
     if isinstance(path, str) and len(path.strip()) == 64:
         return Ed25519PrivateKey.from_private_bytes(bytes.fromhex(path.strip()))
-    raise FileNotFoundError(str(path))
+    raise FileNotFoundError(f"key not found: {path}")
 load_public_key = load_pk
 load_private_key = load_sk
 save_public_key = save_pk
@@ -212,7 +212,7 @@ def load_pk(path=None):
         return serialization.load_pem_public_key(path.encode())
     if isinstance(path, str) and len(path.strip()) == 64:
         return Ed25519PublicKey.from_public_bytes(bytes.fromhex(path.strip()))
-    raise FileNotFoundError(str(path))
+    raise FileNotFoundError(f"key not found: {path}")
 def load_sk(path=None):
     from cryptography.hazmat.primitives import serialization
     from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
@@ -242,7 +242,7 @@ def load_sk(path=None):
         return serialization.load_pem_private_key(path.encode(), password=None)
     if isinstance(path, str) and len(path.strip()) == 64:
         return Ed25519PrivateKey.from_private_bytes(bytes.fromhex(path.strip()))
-    raise FileNotFoundError(str(path))
+    raise FileNotFoundError(f"key not found: {path}")
 _orig_sign_artifact = sign_artifact
 def sign_artifact(first, second=None, *args, **kwargs):
     data = second if second is not None else kwargs.get("data") or kwargs.get("message") or kwargs.get("payload")
@@ -306,3 +306,11 @@ def sign_artifact(first, second=None, *args, **kwargs):
     pub_hex = pub_obj.public_bytes(encoding=serialization.Encoding.Raw, format=serialization.PublicFormat.Raw).hex()
     pub_pem = pub_obj.public_bytes(encoding=serialization.Encoding.PEM, format=serialization.PublicFormat.SubjectPublicKeyInfo).decode()
     return {"signature": sig.hex(), "sig": sig.hex(), "public_key": pub_hex, "pub": pub_hex, "public_key_pem": pub_pem, "payload_sha256": _hl.sha256(msg).hexdigest()}
+
+import pathlib as _pl
+if not globals().get("KEY_DIR"):
+    KEY_DIR=_pl.Path.home()/".arkhe"/"keys"
+try:
+    KEY_DIR.mkdir(parents=True, exist_ok=True)
+except Exception:
+    pass

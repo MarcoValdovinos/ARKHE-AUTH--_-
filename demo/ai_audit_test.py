@@ -1,3 +1,4 @@
+import os, pathlib as _pl; os.environ["ARKHE_KEY_DIR"]=str(_pl.Path.home()/".arkhe"/"keys")
 import json
 import hashlib
 import datetime
@@ -17,6 +18,15 @@ accion_ia = {
 
 # Convertimos la acción a JSON y la firmamos criptográficamente
 payload = json.dumps(accion_ia, sort_keys=True).encode('utf-8')
+# genera llave antes de firmar
+try:
+    generate_keypair()
+except Exception:
+    pass
+try:
+    generate_keypair()
+except Exception:
+    pass
 recibo = sign_artifact(payload)
 
 print("\n[+] Acción de la IA registrada y firmada post-cuánticamente.")
