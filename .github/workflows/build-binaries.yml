@@ -36,8 +36,6 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
-          pip install "mcp[cli]" typer
-          pip install pyinstaller
       - name: Compilar con PyInstaller (Linux/Mac)
         if: matrix.os != 'windows-latest'
         run: |
