@@ -1,4 +1,5 @@
 name: tests
+permissions: {contents: read}
 on:
   push:
     branches: [ main, refactor/non-destructive-v1 ]

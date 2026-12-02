@@ -1,0 +1,10 @@
+name: Fuzzing
+on: [push, pull_request]
+permissions: {contents: read, security-events: write}
+jobs:
+  fuzz:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: ossf/clusterfuzz-lite@{"message":"Not Found","documentation_url":"https://docs.github.com/rest/commits/commits#get-a-commit","status":"404"}
+        with: {language: python, fuzz-seconds: 60}
