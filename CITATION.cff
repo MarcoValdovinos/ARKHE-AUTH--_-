@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+title: ARKHE-AUTH
+message: "Si usas este software, citanos asi."
+type: software
+authors:
+    - family-names: "ROJAS VALDOVINOS"
+    given-names: "Marco Antonio"
+    alias: "ARKHE-ZERO"
+license: CC-BY-NC-ND-4.0
+repository-code: "https://github.com/MarcoValdovinos/ARKHE-AUTH--_-"
