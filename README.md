@@ -53,3 +53,5 @@ Este sistema **no prueba la honestidad del agente**, prueba la **integridad del 
 
 ---
 **ARKHE ZERO** | 51% HUMANO / 49% IA / 100% REAL
+
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/MarcoValdovinos/ARKHE-AUTH--_-/badge)](https://scorecard.dev/viewer/?uri=github.com/MarcoValdovinos/ARKHE-AUTH--_-)

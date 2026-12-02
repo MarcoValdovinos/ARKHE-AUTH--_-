@@ -1,34 +1,21 @@
-"""Verificador offline. No confia en el servidor."""
-import hashlib
-import base64
-from dilithium_py.ml_dsa import ML_DSA_87
-
-def verify_receipt(artifact_bytes: bytes, receipt: dict) -> dict:
-    errors = []
-    if receipt.get("version") != "verification-v1":
-        errors.append("version desconocida")
-    if receipt.get("sig_alg") != "ML-DSA-87":
-        errors.append("algoritmo no soportado")
-
-    sha256 = hashlib.sha256(artifact_bytes).hexdigest()
-    if sha256 != receipt.get("sha256"):
-        errors.append(f"hash no coincide: calculado {sha256}")
-
-    try:
-        pk = base64.b64decode(receipt["signer_pk_b64"])
-        sig = base64.b64decode(receipt["sig_b64"])
-        # Verificar la firma sobre el hash
-        sig_valid = ML_DSA_87.verify(pk, sha256.encode(), sig)
-    except Exception as e:
-        sig_valid = False
-        errors.append(f"error verificacion: {e}")
-
-    if not sig_valid:
-        errors.append("firma ML-DSA-87 invalida")
-
-    return {
-        "valid": len(errors) == 0,
-        "errors": errors,
-        "sha256": sha256,
-        "sig_valid": sig_valid,
-    }
+import hashlib, subprocess, json, pathlib
+def verify_sha256(path, expected):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(8192), b""):
+            h.update(chunk)
+    return h.hexdigest() == expected
+def verify_gpg(sig, data):
+    r = subprocess.run(["gpg", "--verify", sig, data], capture_output=True, text=True)
+    return r.returncode == 0
+def verify_traceability(trace_path="arkhe-global/vault/traceability.json"):
+    d = json.loads(pathlib.Path(trace_path).read_text())
+    ok = True
+    for a in d["artifacts"]:
+        p = a["path"]
+        if not verify_sha256(p, a["sha256"]):
+            print(f"FALLO {p}")
+            ok = False
+    return ok
+if __name__ == "__main__":
+    print("traceability OK" if verify_traceability() else "traceability FALLO")
