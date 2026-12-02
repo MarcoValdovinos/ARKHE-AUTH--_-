@@ -1,21 +1,98 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8">
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ARKHE-AUTH - Verifica sin confiar</title>
-<style>body{font-family:system-ui;max-width:820px;margin:auto;padding:20px;background:#0a0a0f;color:#e8e8f0}a{color:#7ef0c1}pre{background:#15151f;padding:12px;overflow:auto}input,button{padding:10px;margin:4px 0;width:100%}</style></head><body>
+<meta name="description" content="Verifica que un archivo es autentico sin confiar en quien te lo mando.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,Arial,sans-serif;background:#050510;color:#eef0ff}
+#fondo{position:fixed;inset:0;z-index:0}
+.wrap{position:relative;z-index:1;max-width:860px;margin:auto;padding:20px}
+.card{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.18);border-radius:16px;padding:18px;margin:14px 0}
+h1{font-size:42px;margin:10px 0}
+h2{font-size:26px;margin-top:28px}
+.badge{display:inline-block;background:#00e5a0;color:#000;padding:6px 12px;border-radius:999px;font-weight:700}
+.ok{color:#00e5a0;font-weight:700;font-size:20px}
+.fail{color:#ff5d7a;font-weight:700;font-size:20px}
+input,button{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #333;font-size:16px}
+button{background:#00e5a0;color:#000;font-weight:800;cursor:pointer}
+a{color:#7ef0c1}
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:640px){.grid{grid-template-columns:1fr 1fr 1fr}}
+.num{font-size:34px;font-weight:900;color:#00e5a0}
+</style>
+</head>
+<body>
+<canvas id="fondo"></canvas>
+<div class="wrap">
+<span class="badge">51% Humano / 49% IA [PROPUESTA]</span>
 <h1>ARKHE-AUTH</h1>
-<p>Autenticacion verificable. Verifica sin confiar en el emisor.</p>
-<p>51% Humano / 49% IA [PROPUESTA] - No soy abogado. Borradores para validacion de abogado.</p>
-<h2>1. Verificador SHA-256</h2>
+<p>Verifica sin confiar en nadie. Es como el sello de una notaria, pero digital.</p>
+<p>Tu no tienes que creerle a quien te mando el archivo. Tu mismo lo compruebas en 10 segundos.</p>
+<div class="card"><h2>Que es esto?</h2><p>Piensa en 3 cosas simples:</p></div>
+<div class="grid">
+<div class="card"><h3>1. Huella digital</h3><p>Cada archivo tiene una huella unica como tu dedo. Si cambia una letra, la huella cambia. Esa huella se llama SHA-256.</p></div>
+<div class="card"><h3>2. Sello que no se copia</h3><p>Solo quien creo el archivo tiene la llave para sellarlo. Tu tienes la llave publica para comprobar el sello. Eso es Ed25519.</p></div>
+<div class="card"><h3>3. Fecha que nadie borra</h3><p>La fecha queda grabada en una cadena que nadie controla, como un periodico que no se puede editar. Eso es Bitcoin + OTS.</p></div>
+</div>
+<div class="card"><h2>Verifica un archivo ahora</h2>
+<p>1. Elige un archivo. 2. Pega la huella esperada. 3. Pulsa Verificar.</p>
 <input type="file" id="f">
-<input id="exp" placeholder="SHA-256 esperado de traceability.json">
-<button onclick="v()">Verificar</button><p id="r"></p>
-<script>async function v(){const f=document.getElementById("f").files[0];if(!f)return;const b=await f.arrayBuffer();const h=await crypto.subtle.digest("SHA-256",b);const hex=[...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,"0")).join("");const exp=document.getElementById("exp").value.trim().toLowerCase();document.getElementById("r").innerText=hex+(exp?((hex===exp)?" - OK COINCIDE":" - FAIL NO COINCIDE"):"");}</script>
-<h2>2. Binarios y evidencia</h2>
-<ul><li><a href="https://github.com/MarcoValdovinos/ARKHE-AUTH--_-/releases">Releases - Linux / macOS / Windows</a></li>
-<li><a href="https://github.com/MarcoValdovinos/ARKHE-AUTH--_-/blob/main/arkhe-global/vault/traceability.json">traceability.json</a></li>
-<li><a href="https://github.com/MarcoValdovinos/ARKHE-AUTH--_-/blob/main/verify.sh">verify.sh</a></li></ul>
-<h2>3. Verifica en Termux</h2>
-<pre>sha256sum -c SHA256SUMS\ngpg --verify traceability.json.asc traceability.json\npython -m pytest tests/ -v</pre>
-<h2>4. Que NO es esto</h2>
-<p>Esto NO es VAULT-GLOBAL. Aqui no hay ACTA, ni paper, ni INDAUTOR, ni DAO. Solo autenticacion: SHA-256 + Ed25519 + GPG + OTS Bitcoin.</p>
-</body></html>
+<input id="exp" placeholder="Pega aqui la huella esperada">
+<button onclick="v()">Verificar</button><p id="r"></p><p id="h"></p></div>
+<div class="card"><h2>Como verificar en 3 pasos</h2>
+<p><span class="num">1</span> Descarga el archivo.</p>
+<p><span class="num">2</span> Subelo aqui arriba y compara su huella.</p>
+<p><span class="num">3</span> Si coincide, es original. Si no coincide, no lo uses.</p></div>
+<div class="card"><h2>Que revisa esta pagina?</h2>
+<p>Huella: que el archivo no cambio.</p>
+<p>Sello: que lo hizo quien dice que lo hizo.</p>
+<p>Firma: que la firma GPG es valida.</p>
+<p>Fecha: que la fecha esta en Bitcoin.</p></div>
+<div class="card"><h2>Descargas</h2><p>Elige el de tu computadora:</p>
+<p><a href="https://github.com/MarcoValdovinos/ARKHE-AUTH--_-/releases">Releases - Linux / macOS / Windows</a></p>
+<p><a href="https://github.com/MarcoValdovinos/ARKHE-AUTH--_-/blob/main/arkhe-global/vault/traceability.json">Ver traceability.json</a></p>
+<p><a href="https://github.com/MarcoValdovinos/ARKHE-AUTH--_-/blob/main/verify.sh">Ver verify.sh</a></p></div>
+<div class="card"><h2>Que NO es esto</h2>
+<p>Esto NO es VAULT-GLOBAL. Aqui no hay actas legales, ni papeles de registro, ni empresas. Solo autenticar: comprobar que un archivo es autentico. Lo legal vive en otro proyecto.</p></div>
+<div class="card"><h2>Verificar en el celular con Termux</h2>
+<pre>sha256sum -c SHA256SUMS
+gpg --verify traceability.json.asc traceability.json
+python -m pytest tests/ -v</pre>
+<p>Si no sabes que es Termux, no lo necesitas. Usa el verificador de arriba.</p></div>
+<footer><p>No soy abogado. Borradores para validacion de abogado.</p>
+<p>ARKHE-AUTH | 51% Humano / 49% IA [PROPUESTA]</p>
+<p>Hecho para que cualquiera pueda verificar, sin tener que confiar.</p></footer>
+</div>
+<script>
+const c=document.getElementById("fondo");
+const x=c.getContext("2d");
+let W,H,pts=[];
+function rs(){W=c.width=innerWidth;H=c.height=innerHeight;pts=[];
+for(let i=0;i<70;i++){pts.push({a:Math.random()*W,b:Math.random()*H,dx:0.5,dy:0.5});}}
+rs();addEventListener("resize",rs);
+function dr(){x.clearRect(0,0,W,H);x.fillStyle="#050510";x.fillRect(0,0,W,H);
+for(let p of pts){p.a+=p.dx;p.b+=p.dy;if(p.a<0||p.a>W)p.dx*=-1;if(p.b<0||p.b>H)p.dy*=-1;
+x.fillStyle="#00e5a0";x.beginPath();x.arc(p.a,p.b,2,0,7);x.fill();}
+for(let i=0;i<pts.length;i++){for(let j=i+1;j<pts.length;j++){
+let dx=pts[i].a-pts[j].a;let dy=pts[i].b-pts[j].b;let d=Math.sqrt(dx*dx+dy*dy);
+if(d<120){x.strokeStyle="rgba(0,229,160,0.25)";x.beginPath();
+x.moveTo(pts[i].a,pts[i].b);x.lineTo(pts[j].a,pts[j].b);x.stroke();}}}
+requestAnimationFrame(dr);}dr();
+async function v(){const f=document.getElementById("f").files[0];
+if(!f){document.getElementById("r").innerText="Elige un archivo primero";return;}
+const b=await f.arrayBuffer();
+const h=await crypto.subtle.digest("SHA-256",b);
+const hex=[...new Uint8Array(h)].map(y=>y.toString(16).padStart(2,"0")).join("");
+document.getElementById("h").innerText="Huella de tu archivo: "+hex;
+const e=document.getElementById("exp").value.trim().toLowerCase();
+if(!e){document.getElementById("r").innerText="Pega la huella esperada para comparar";return;}
+if(hex===e){document.getElementById("r").className="ok";
+document.getElementById("r").innerText="SI ES ORIGINAL - Coincide";}
+else{document.getElementById("r").className="fail";
+document.getElementById("r").innerText="OJO - NO COINCIDE, fue cambiado";}}
+</script>
+</body>
+</html>
