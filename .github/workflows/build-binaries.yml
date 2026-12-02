@@ -41,7 +41,7 @@ jobs:
         if: matrix.os == 'windows-latest'
         run: |
           pyinstaller --onefile --collect-all dilithium_py --collect-all mcp --add-data "web;web" launcher.py
-          move dist\launcher dist\${{ matrix.artifact_name }}
+          move dist\launcher.exe dist\${{ matrix.artifact_name }}
       - name: Attest provenance
         uses: actions/attest-build-provenance@9d57eef8c06cd9d6b433effeeb7a6a77b3ff94ad
         with:
