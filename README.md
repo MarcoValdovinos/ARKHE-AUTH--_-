@@ -3,7 +3,7 @@
 **Post-Quantum Human-AI Attribution Protocol with 51/49 Governance**
 
 [![CII Best Practices](https://bestpractices.coreinfrastructure.org/projects/17420/badge)](https://bestpractices.coreinfrastructure.org/projects/17420)
-[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/MarcoValdovinos/ARKHE-AUTH--_-/badge)](https://scorecard.dev/viewer/?uri=github.com/MarcoValdovinos/ARKHE-AUTH--_-)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/MarcoValdovinos/ARKHE-AUTH--_-/badge)](https://scorecard.dev/viewer/?uri=github.com/MarcoValdovinos/ARKHE-AUTH--_-) [![deps.dev](https://img.shields.io/badge/deps.dev-arkhe--auth-blue)](https://deps.dev/pypi/arkhe-auth) [![Socket](https://socket.dev/pypi/package/arkhe-auth/badge)](https://socket.dev/pypi/package/arkhe-auth)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 ## What it does
