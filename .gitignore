@@ -15,3 +15,12 @@ arkhe-global/vault/auth-*/
 arkhe-global/vault/auth-*/
 dist-v104/
 dist*/
+audit_*.json
+audit_final_*.json
+keys/
+resultado.txt
+decirles_*.py
+preguntar_*.py
+ayuda_codigo.py
+feedback.py
+siguiente_nivel.py
