@@ -3,7 +3,7 @@ requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 [project]
 name = "arkhe-auth"
-version = "1.0.5"
+version = "1.0.24"
 description = "ARKHE-AUTH verifier"
 requires-python = ">=3.11"
 dependencies = [
