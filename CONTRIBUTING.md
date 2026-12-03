@@ -1,16 +1,24 @@
-# Contributing to ARKHE
+# Contributing to ARKHE-AUTH
 
-## Process
-1. Fork el repositorio.
-2. Crea una rama: `git checkout -b feat/tu-feature`.
-3. Firma tus commits con GPG: `git commit -S -m "feat: descripción"`.
-4. Asegúrate de que todos los tests pasen: `pytest -v tests/`.
-5. Abre un Pull Request contra `main`.
+## How to contribute
 
-## Requirements
-- Todos los commits deben estar firmados con GPG (el CI lo verifica).
-- El PR debe ser aprobado por al menos 1 revisor humano.
-- Los 4 checks del CI (Guardian-01, Guardian-02, Guardian-03, CodeQL) deben estar en verde.
+1. Fork the repo.
+2. Create a branch: git checkout -b fix/my-change
+3. Run tests: pytest -q
+4. Open a Pull Request to main with a clear description.
+
+## Requirements for acceptable contributions
+
+- Python 3.11+.
+- All tests must pass: pytest -q.
+- No secrets, tokens or private keys in code.
+- Follow existing code style, keep changes small and focused.
+- Update README or docs if you change behaviour.
+
+## Reporting bugs
+
+Use GitHub Issues in English or Spanish. For security issues, follow SECURITY.md, do not open a public issue.
 
 ## License
-Al contribuir, aceptas que tu contribución se licencie bajo CC BY-NC-ND 4.0.
+
+By contributing you agree your work is under MIT, see LICENSE.
