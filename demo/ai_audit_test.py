@@ -14,7 +14,6 @@ def test_ai_audit_sign():
         pass
 
     def fixed(name=None, path=None):
-        import pathlib as P2
         from cryptography.hazmat.primitives import serialization
         base = pathlib.Path.home() / ".arkhe" / "keys"
         base.mkdir(parents=True, exist_ok=True)
@@ -30,6 +29,8 @@ def test_ai_audit_sign():
             except Exception:
                 continue
         p = base / "sk.pem"
+        if not p.exists():
+            raise FileNotFoundError(f"No private key found in {base}")
         data = p.read_bytes()
         return serialization.load_pem_private_key(data, password=None)
 
