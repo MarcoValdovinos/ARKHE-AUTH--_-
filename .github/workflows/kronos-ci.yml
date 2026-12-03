@@ -1,5 +1,5 @@
 name: kronos-ci
-permissions: read-all
+permissions: {contents: read}
 
 on:
   push:

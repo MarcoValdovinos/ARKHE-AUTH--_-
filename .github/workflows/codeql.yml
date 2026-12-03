@@ -1,6 +1,6 @@
 name: CodeQL
 on: [push, pull_request]
-permissions: {contents: read, security-events: write}
+permissions: {contents: read}
 jobs:
   analyze:
     runs-on: ubuntu-latest
