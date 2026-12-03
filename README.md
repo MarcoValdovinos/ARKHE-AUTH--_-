@@ -1,3 +1,4 @@
+[![CII Best Practices](https://bestpractices.coreinfrastructure.org/projects/ID/badge)](https://bestpractices.coreinfrastructure.org/projects/ID)
 # 🛡️ ARKHE SENTINEL
 > **Protocolo de Auditoría Forense y Criptográfica para Agentes de IA**
 > *No confíes en lo que dice la IA. Confía en la matemática.*
