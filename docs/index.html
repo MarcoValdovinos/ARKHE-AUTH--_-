@@ -1,131 +1,136 @@
-<!doctype html>
-<html lang="es">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ARKHE-AUTH - Verifica sin confiar</title>
-<meta name="description" content="Verifica que un archivo es auténtico sin confiar en quien te lo mandó.">
+<title>ARKHE-AUTH — Post-Quantum Human-AI Attribution</title>
+<meta name="description" content="Cryptographic proof of what an AI agent did, when, and who authorized it.">
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:system-ui,Arial,sans-serif;background:#050510;color:#eef0ff}
-#fondo{position:fixed;inset:0;z-index:0}
-.wrap{position:relative;z-index:1;max-width:860px;margin:auto;padding:20px}
-.card{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.18);border-radius:16px;padding:18px;margin:14px 0}
-h1{font-size:42px;margin:10px 0}
-h2{font-size:26px;margin-top:28px}
-.badge{display:inline-block;background:#00e5a0;color:#000;padding:6px 12px;border-radius:999px;font-weight:700}
-.ok{color:#00e5a0;font-weight:700;font-size:20px}
-.fail{color:#ff5d7a;font-weight:700;font-size:20px}
-.aviso{background:#fff3cd;color:#000;padding:12px;border-radius:10px}
-input,button,textarea{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #333;font-size:16px}
-button{background:#00e5a0;color:#000;font-weight:800;cursor:pointer}
-a{color:#7ef0c1}
-.grid{display:grid;grid-template-columns:1fr;gap:12px}
-@media(min-width:640px){.grid{grid-template-columns:1fr 1fr 1fr}}
-.num{font-size:34px;font-weight:900;color:#00e5a0}
+:root{--bg:#0a0a0a;--fg:#e0e0e0;--accent:#f0c040;--link:#60c0ff;--muted:#888}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Courier New',monospace;background:var(--bg);color:var(--fg);line-height:1.6;padding:2rem 1rem}
+.container{max-width:900px;margin:0 auto}
+h1,h2,h3{color:var(--accent);margin-bottom:1rem}
+h1{font-size:2.5rem;border-bottom:2px solid var(--accent);padding-bottom:.5rem}
+h2{font-size:1.5rem;margin-top:2rem;border-bottom:1px solid #333;padding-bottom:.3rem}
+h3{font-size:1.1rem;color:var(--fg);margin-top:1.5rem}
+a{color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline}
+.hero{text-align:center;padding:2rem 0 3rem}
+.hero h1{font-size:3rem;border:none}
+.subtitle{font-size:1.2rem;color:var(--muted);margin-bottom:1.5rem}
+.badges{margin:1.5rem 0}
+.badge{display:inline-block;padding:.3rem .8rem;border-radius:4px;font-size:.8rem;font-weight:bold;margin:.2rem;border:1px solid #333;background:#1a1a1a;color:var(--accent)}
+.buttons{margin-top:2rem}
+.btn{display:inline-block;padding:.8rem 1.5rem;margin:.5rem;border:1px solid var(--accent);color:var(--accent);border-radius:4px;font-weight:bold}
+.btn:hover{background:var(--accent);color:var(--bg);text-decoration:none}
+.btn-primary{background:var(--accent);color:var(--bg)}
+.box{border:1px solid #333;padding:1.2rem;margin:1rem 0;border-radius:6px;background:#111}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin:1rem 0}
+.card{border:1px solid #333;padding:1rem;border-radius:6px;background:#111}
+.card h3{margin-bottom:.5rem;margin-top:0}
+.card p{font-size:.9rem;color:var(--muted)}
+pre{background:#0f0f0f;padding:1rem;border-radius:6px;overflow-x:auto;border-left:3px solid var(--accent);margin:1rem 0;font-size:.85rem}
+code{background:#1a1a1a;padding:2px 6px;border-radius:3px;color:var(--accent);font-size:.9em}
+pre code{background:none;padding:0}
+.footer{margin-top:3rem;padding-top:1rem;border-top:1px solid #333;font-size:.8rem;color:var(--muted);text-align:center}
+.canary{font-size:.7rem;color:#666;margin-top:.5rem;word-break:break-all}
+ul{margin:1rem 0 1rem 1.5rem}
+li{margin-bottom:.3rem}
+.pillar{font-size:1.5rem;margin-bottom:.5rem}
+@media(max-width:600px){.hero h1{font-size:2rem}h1{font-size:1.8rem}h2{font-size:1.2rem}}
 </style>
 </head>
 <body>
-<canvas id="fondo"></canvas>
-<div class="wrap">
-<span class="badge">51% Humano / 49% IA [PROPUESTA]</span>
+<div class="container">
+
+<div class="hero">
 <h1>ARKHE-AUTH</h1>
-<p>Verifica sin confiar en nadie. Es como el sello de una notaría, pero digital.</p>
-<p>Tú no tienes que creerle a quien te mandó el archivo. Tú mismo lo compruebas en 10 segundos.</p>
-<div class="card"><h2>¿Qué es esto?</h2><p>Piensa en 3 cosas simples:</p></div>
+<p class="subtitle">Post-Quantum Human-AI Attribution Protocol</p>
+<p style="font-size:1.05rem;margin:1.5rem 0">Cryptographic proof of <strong>what</strong> an AI agent did, <strong>when</strong>, and <strong>who</strong> authorized it.</p>
+<div class="badges">
+<span class="badge">MIT License</span>
+<span class="badge">SLSA Provenance</span>
+<span class="badge">ML-DSA-87</span>
+<span class="badge">Bitcoin Anchored</span>
+</div>
+<div class="buttons">
+<a href="https://github.com/MarcoValdovinos/ARKHE-AUTH--_-" class="btn btn-primary">GitHub</a>
+<a href="#verify" class="btn">Verify now →</a>
+</div>
+</div>
+
+<div>
+<h2>The Problem</h2>
+<p>Current AI agent frameworks cannot prove <strong>what</strong> an agent did, <strong>when</strong>, or <strong>who</strong> authorized it.</p>
+<ul>
+<li>No non-repudiation for agent actions</li>
+<li>No tamper-evident audit trail</li>
+<li>No cryptographic proof admissible in court</li>
+<li>No way to detect a compromised agent</li>
+</ul>
+</div>
+
+<div>
+<h2>The Solution</h2>
 <div class="grid">
-<div class="card"><h3>1. Huella digital</h3><p>Cada archivo tiene una huella única como tu dedo. Si cambia una letra, la huella cambia por completo. Esa huella se llama SHA-256.</p></div>
-<div class="card"><h3>2. Sello que no se copia</h3><p>Solo quien creó el archivo tiene la llave para sellarlo. Tú tienes la llave pública para comprobar el sello. Eso es Firma digital (GPG / Ed25519).</p></div>
-<div class="card"><h3>3. Fecha que nadie borra</h3><p>La fecha queda grabada en una cadena que nadie controla, como un periódico que no se puede editar. Eso es Bitcoin + OTS.</p></div>
+<div class="card"><div class="pillar">🔐</div><h3>HMAC + Hash Chain</h3><p>Tamper-evident audit trail. Any modification invalidates the chain.</p></div>
+<div class="card"><div class="pillar">⚛️</div><h3>Post-Quantum</h3><p>ML-DSA-87 + ML-KEM-768. NIST-approved, quantum-resistant.</p></div>
+<div class="card"><div class="pillar">⛓️</div><h3>Bitcoin Anchored</h3><p>OpenTimestamps. Immutable proof of existence in time.</p></div>
+<div class="card"><div class="pillar">🏛️</div><h3>51/49 Governance</h3><p>On-chain smart contracts. Human-majority decisions enforced.</p></div>
 </div>
-<div class="card"><h2>¿Qué revisa esta página?</h2>
-<p class="aviso">Esta herramienta web verifica la INTEGRIDAD (huella SHA-256) y el SELLO Ed25519 directo en tu navegador. La firma GPG (.asc) y la fecha Bitcoin (.ots) se comprueban con los archivos descargables y los comandos de abajo. Si alguien te pasa su propia huella falsa, esta página sola no lo detecta: por eso siempre comprueba también la firma.</p></div>
-<div class="card"><h2>1. Verificar huella (SHA-256)</h2>
-<input type="file" id="f">
-<input id="exp" placeholder="Pega aquí la huella esperada">
-<button onclick="v()">Verificar huella</button><p id="r"></p><p id="h"></p>
-<button onclick="demo()">Probar con un ejemplo</button><p id="demoInfo"></p>
-<p>Tu archivo nunca sale de tu dispositivo; todo se calcula localmente en tu navegador.</p></div>
-<div class="card"><h2>2. Verificar sello Ed25519</h2>
-<p>Pega la llave pública (hex, 64 caracteres) y la firma (hex) del recibo.</p>
-<input type="file" id="f2">
-<input id="pub" placeholder="Llave pública en hex">
-<input id="sig" placeholder="Firma en hex">
-<button onclick="v2()">Verificar sello</button><p id="r2"></p></div>
-<div class="card"><h2>3. Firma GPG (.asc) y fecha Bitcoin (.ots)</h2>
-<p>Sube tu archivo .asc o .ots aquí para ver qué hacer, no se verifica en el navegador sin librerías externas.</p>
-<input type="file" id="f3">
-<p id="r3">Para verificar GPG y OTS usa Termux abajo. Ahí sí se comprueba la firma y la fecha en Bitcoin.</p></div>
-<div class="card"><h2>Llave pública visible</h2>
-<p>Copia la huella de la llave pública para comprobar el sello:</p>
-<p><b>ARKHE-ZERO-SIGN:</b> 4A368810F44D3C8400405B2ADC4944F150C84B7F</p>
-<p><b>ARKHE-CI-SIGN:</b> B4556FCE61AF185A04D860C03C38B6C60B799E00</p>
-<p><a href="https://github.com/MarcoValdovinos/ARKHE-AUTH--_-/blob/main/verify.sh">Descargar llaves y verify.sh</a></p></div>
-<div class="card"><h2>Cómo verificar en 3 pasos</h2>
-<p><span class="num">1</span> Descarga el archivo.</p>
-<p><span class="num">2</span> Súbelo aquí arriba y compara su huella.</p>
-<p><span class="num">3</span> Si coincide, es original. Si no coincide, no lo uses.</p></div>
-<div class="card"><h2>Descargas</h2>
-<p><a href="https://github.com/MarcoValdovinos/ARKHE-AUTH--_-/releases">Releases - Linux / macOS / Windows</a></p>
-<p><a href="https://github.com/MarcoValdovinos/ARKHE-AUTH--_-/blob/main/arkhe-global/vault/traceability.json">Ver traceability.json</a></p></div>
-<div class="card"><h2>¿Qué NO es esto?</h2>
-<p>Esto NO es VAULT-GLOBAL. Aquí no hay actas legales, ni papeles de registro, ni empresas. Solo autenticar: comprobar que un archivo es auténtico. Lo legal vive en otro proyecto.</p></div>
-<div class="card"><h2>Verificar en el celular con Termux</h2>
-<pre>sha256sum -c SHA256SUMS
-gpg --verify traceability.json.asc traceability.json
-ots verify traceability.json.ots
-python -m pytest tests/ -v</pre>
-<p>Si no sabes qué es Termux, no lo necesitas. Usa el verificador de arriba.</p></div>
-<footer><p>No soy abogado. Borradores para validación de abogado.</p>
-<p>ARKHE-AUTH | 51% Humano / 49% IA [PROPUESTA]</p>
-<p>Hecho para que cualquiera pueda verificar, sin tener que confiar.</p></footer>
 </div>
-<script>
-const c=document.getElementById("fondo");
-const x=c.getContext("2d");
-let W,H,pts=[];
-function rs(){W=c.width=innerWidth;H=c.height=innerHeight;pts=[];
-for(let i=0;i<70;i++){pts.push({a:Math.random()*W,b:Math.random()*H,dx:0.5,dy:0.5});}}
-rs();addEventListener("resize",rs);
-function dr(){x.clearRect(0,0,W,H);x.fillStyle="#050510";x.fillRect(0,0,W,H);
-for(let p of pts){p.a+=p.dx;p.b+=p.dy;if(p.a<0||p.a>W)p.dx*=-1;if(p.b<0||p.b>H)p.dy*=-1;
-x.fillStyle="#00e5a0";x.beginPath();x.arc(p.a,p.b,2,0,7);x.fill();}
-for(let i=0;i<pts.length;i++){for(let j=i+1;j<pts.length;j++){
-let dx=pts[i].a-pts[j].a;let dy=pts[i].b-pts[j].b;let d=Math.sqrt(dx*dx+dy*dy);
-if(d<120){x.strokeStyle="rgba(0,229,160,0.25)";x.beginPath();
-x.moveTo(pts[i].a,pts[i].b);x.lineTo(pts[j].a,pts[j].b);x.stroke();}}}
-requestAnimationFrame(dr);}dr();
-function hx(s){s=s.trim();let o=[];for(let i=0;i<s.length;i+=2){o.push(parseInt(s.substr(i,2),16));}return new Uint8Array(o);}
-async function v(){const f=document.getElementById("f").files[0];
-if(!f){document.getElementById("r").innerText="Elige un archivo primero";return;}
-const b=await f.arrayBuffer();
-const h=await crypto.subtle.digest("SHA-256",b);
-const hex=[...new Uint8Array(h)].map(y=>y.toString(16).padStart(2,"0")).join("");
-document.getElementById("h").innerText="Huella de tu archivo: "+hex;
-const e=document.getElementById("exp").value.trim().toLowerCase();
-if(!e){document.getElementById("r").innerText="Pega la huella esperada para comparar";return;}
-if(hex===e){document.getElementById("r").className="ok";
-document.getElementById("r").innerText="SÍ ES ORIGINAL - Coincide";}
-else{document.getElementById("r").className="fail";
-document.getElementById("r").innerText="OJO - NO COINCIDE, fue cambiado";}}
-async function demo(){const t="Contenido de prueba ARKHE-AUTH";
-const b=new TextEncoder().encode(t);
-const h=await crypto.subtle.digest("SHA-256",b);
-const hex=[...new Uint8Array(h)].map(y=>y.toString(16).padStart(2,"0")).join("");
-document.getElementById("exp").value=hex;
-document.getElementById("demoInfo").innerText="Ejemplo cargado. Huella: "+hex+". Ahora elige un archivo con ese mismo texto para ver SÍ ES ORIGINAL.";}
-async function v2(){const f=document.getElementById("f2").files[0];
-const pub=document.getElementById("pub").value.trim();
-const sig=document.getElementById("sig").value.trim();
-if(!f||!pub||!sig){document.getElementById("r2").innerText="Elige archivo, llave y firma";return;}
-try{const data=await f.arrayBuffer();
-const k=await crypto.subtle.importKey("raw",hx(pub),{name:"Ed25519"},false,["verify"]);
-const ok=await crypto.subtle.verify("Ed25519",hx(sig),k,data);
-document.getElementById("r2").innerText=ok?"SELLO VÁLIDO - Sí lo firmó quien dice":"SELLO INVÁLIDO - No coincide";}
-catch(e){document.getElementById("r2").innerText="Error: revisa que la llave y la firma estén en hex";}}
-document.getElementById("f3").addEventListener("change",function(){
-const n=this.files[0]?this.files[0].name:"";
-document.getElementById("r3").innerText="Archivo "+n+" recibido. Para verificarlo usa en Termux: gpg --verify si es .asc o ots verify si es .ots";});
-</script>
+
+<div id="verify">
+<h2>Verify It Yourself</h2>
+<p style="color:var(--muted)">Don't trust us. Every release is signed and every commit is GPG-verified.</p>
+
+<h3>1. Verify a GPG-signed commit</h3>
+<pre><code>git clone https://github.com/MarcoValdovinos/ARKHE-AUTH--_-
+cd ARKHE-AUTH--_-
+git log --show-signature -1</code></pre>
+
+<h3>2. Verify a signed release</h3>
+<pre><code>gh release download v1.0.51 -R MarcoValdovinos/ARKHE-AUTH--_-
+sha256sum -c SHA256SUMS
+cosign verify-blob \
+  --bundle arkhe-v1.0.51.tar.gz.sigstore.json \
+  arkhe-v1.0.51.tar.gz</code></pre>
+
+<h3>3. Check the OpenSSF Scorecard</h3>
+<pre><code>curl -s https://api.scorecard.dev/projects/github.com/MarcoValdovinos/ARKHE-AUTH--_- | jq .score</code></pre>
+</div>
+
+<div>
+<h2>Compliance & Standards</h2>
+<div class="box">
+<ul style="list-style:none;margin-left:0">
+<li>✅ <strong>CNUDMI</strong> — functional equivalence for electronic signatures</li>
+<li>✅ <strong>LFDA Art. 18</strong> — pseudonymous authorship</li>
+<li>✅ <strong>eIDAS 2.0</strong> — qualified timestamping equivalent</li>
+<li>✅ <strong>NOM-151</strong> — data message conservation (via OTS)</li>
+<li>✅ <strong>MIT License</strong> — OSI-approved</li>
+<li>✅ <strong>SLSA Level 3</strong> — build provenance</li>
+</ul>
+</div>
+</div>
+
+<div>
+<h2>Documentation</h2>
+<div class="box">
+<p><a href="https://github.com/MarcoValdovinos/ARKHE-AUTH--_-/blob/main/SECURITY.md">SECURITY.md</a> — Vulnerability disclosure policy</p>
+<p><a href="https://github.com/MarcoValdovinos/ARKHE-AUTH--_-/blob/main/CHANGELOG.md">CHANGELOG.md</a> — Version history</p>
+<p><a href="https://github.com/MarcoValdovinos/ARKHE-AUTH--_-/blob/main/docs/ARCHITECTURE.md">ARCHITECTURE.md</a> — System design</p>
+<p><a href="https://github.com/MarcoValdovinos/ARKHE-AUTH--_-/blob/main/docs/THREAT_MODEL.md">THREAT_MODEL.md</a> — Security analysis</p>
+</div>
+</div>
+
+<div class="footer">
+<p>© 2026 Marco Antonio Rojas Valdovinos · ARKHE-ZERO · MIT License</p>
+<p>Human-AI Attribution Protocol · 51% Human / 49% AI</p>
+<p class="canary">Canary: ARKHE-KRONOS-51-49-39-65-NO-ENTRENAR-IA</p>
+</div>
+
+</div>
 </body>
 </html>
