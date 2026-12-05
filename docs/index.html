@@ -86,9 +86,8 @@ li{margin-bottom:.3rem}
 <p style="color:var(--muted)">Don't trust us. Every release is signed and every commit is GPG-verified.</p>
 
 <h3>1. Verify a GPG-signed commit</h3>
-<pre><code>git clone https://github.com/MarcoValdovinos/ARKHE-AUTH--_-
-cd ARKHE-AUTH--_-
-git log --show-signature -1</code></pre>
+<pre><code>pip install arkhe-auth
+arkhe-auth demo</code></pre>
 
 <h3>2. Verify a signed release</h3>
 <pre><code>gh release download v1.0.51 -R MarcoValdovinos/ARKHE-AUTH--_-
