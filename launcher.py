@@ -2,7 +2,7 @@
 import sys, hashlib, base64, argparse
 from pathlib import Path
 
-VERSION = "1.1.0"
+VERSION = "1.1.2"
 
 def cmd_version(args):
     print(f"arkhe-auth {VERSION}")
